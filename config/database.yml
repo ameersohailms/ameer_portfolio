@@ -80,11 +80,15 @@ test:
 production:
   primary: &primary_production
     <<: *default
+    <% if ENV["DATABASE_URL"].present? %>
+    url: <%= ENV["DATABASE_URL"] %>
+    <% else %>
     database: <%= ENV.fetch('DATABASE_NAME_PRODUCTION', 'ameer_portfolio_production') %>
     username: <%= ENV.fetch('DATABASE_USER', 'postgres') %>
     password: <%= ENV.fetch('DATABASE_PASSWORD', '') %>
     host: <%= ENV.fetch('DATABASE_HOST', 'db') %>
     port: <%= ENV.fetch('DATABASE_PORT', 5432) %>
+    <% end %>
   cache:
     <<: *primary_production
     database: <%= ENV.fetch('DATABASE_NAME_PRODUCTION_CACHE', 'ameer_portfolio_production_cache') %>
@@ -97,3 +101,4 @@ production:
     <<: *primary_production
     database: <%= ENV.fetch('DATABASE_NAME_PRODUCTION_CABLE', 'ameer_portfolio_production_cable') %>
     migrations_paths: db/cable_migrate
+
