@@ -5,10 +5,16 @@
         <h5 class="mb-3">Ameer Sohail M Shirahatti</h5>
         <p class="mb-0 small text-muted">Senior Ruby on Rails Developer based in Karnataka, India. Building high-performance web applications, admin platforms, and modern portfolio experiences.</p>
       </div>
-      <div class="col-md-6 text-md-end">
-        <a class="text-white me-3" href="https://github.com/ameersohailms" target="_blank" rel="noopener">GitHub</a>
-        <a class="text-white me-3" href="https://www.linkedin.com/in/ameersohail-s-a9b2a0403/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="text-white" href="https://wa.me/8970329981" target="_blank" rel="noopener">WhatsApp</a>
+       <div class="col-md-6 text-md-end">
+        <% if (github_url = SiteSetting.find_by(key: 'github_url')&.value).present? %>
+          <a class="text-white me-3" href="<%= github_url %>" target="_blank" rel="noopener">GitHub</a>
+        <% end %>
+        <% if (linkedin_url = SiteSetting.find_by(key: 'linkedin_url')&.value).present? %>
+          <a class="text-white me-3" href="<%= linkedin_url %>" target="_blank" rel="noopener">LinkedIn</a>
+        <% end %>
+        <% if (whatsapp_url = SiteSetting.find_by(key: 'whatsapp_url')&.value).present? %>
+          <a class="text-white" href="<%= whatsapp_url %>" target="_blank" rel="noopener">WhatsApp</a>
+        <% end %>
       </div>
     </div>
   </div>
