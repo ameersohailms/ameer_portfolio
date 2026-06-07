@@ -1,0 +1,29 @@
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h1 class="fw-bold">Experience</h1>
+    <p class="text-muted">Companies, roles, and technologies backed by real delivery in production.</p>
+  </div>
+
+  <div class="row g-4">
+    <% @experiences.each do |experience| %>
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="badge bg-primary"><%= experience.company.name %></span>
+              <span class="text-muted"><%= experience.start_date.strftime('%b %Y') %> - <%= experience.end_date.present? ? experience.end_date.strftime('%b %Y') : 'Present' %></span>
+            </div>
+            <h4 class="fw-bold"><%= experience.position %></h4>
+            <p class="text-secondary mb-3"><%= experience.location %></p>
+            <p class="mb-3 text-muted"><%= truncate(experience.responsibilities, length: 180) %></p>
+            <div class="d-flex flex-wrap gap-2">
+              <% experience.tech_stack.to_s.split(",").each do |tech| %>
+                <span class="badge rounded-pill bg-primary"><%= tech.strip %></span>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

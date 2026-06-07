@@ -1,0 +1,19 @@
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h1 class="fw-bold">Achievements</h1>
+    <p class="text-muted">Performance improvements, architecture contributions, production support wins, and certifications.</p>
+  </div>
+
+  <div class="row g-4">
+    <% @achievements.each do |achievement| %>
+      <div class="col-md-6 col-xl-4">
+        <div class="card border-0 shadow-sm h-100 p-4">
+          <h5 class="fw-bold"><%= achievement.title %></h5>
+          <span class="badge bg-primary mb-3"><%= achievement.category %></span>
+          <p class="text-muted"><%= truncate(achievement.description, length: 140) %></p>
+          <p class="mb-0 text-secondary"><strong>Year:</strong> <%= achievement.year %></p>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

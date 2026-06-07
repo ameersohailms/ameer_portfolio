@@ -1,0 +1,14 @@
+$fa-font-path: ".";
+@import "rails_admin/src/rails_admin/styles/base.scss";
+
+.text-muted,
+.text-body-secondary {
+  color: grey !important;
+}
+
+.bg-secondary {
+  --bs-bg-opacity: 1;
+  --bs-secondary-rgb: 230, 230, 230 !important;
+  background-color: rgba(var(--bs-secondary-rgb), var(--bs-bg-opacity)) !important;
+  background-image: none !important;
+}

@@ -1,0 +1,13 @@
+#!/bin/bash -e
+
+# Remove a stale Puma PID file if we're starting the rails server.
+if [[ "${*}" == *"./bin/rails server"* ]] || [[ "${*}" == *"bundle exec rails server"* ]]; then
+  rm -f tmp/pids/server.pid
+fi
+
+# If running the rails server then create or migrate existing database
+if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
+  ./bin/rails db:prepare
+fi
+
+exec "${@}"

@@ -1,0 +1,55 @@
+<div class="container py-5">
+  <div class="row gy-4 align-items-center">
+    <div class="col-lg-7">
+      <h1 class="fw-bold">About Me</h1>
+      <p class="lead text-muted">A seasoned Ruby on Rails architect and full-stack engineer with a track record of building scalable, secure, and polished web applications.</p>
+      <p class="text-secondary">I help engineering teams drive product velocity with Rails, Hotwire, Docker, PostgreSQL, AI automation, and modern UI experiences.</p>
+      <div class="row row-cols-1 row-cols-md-2 g-3 mt-4">
+        <div class="col">
+          <div class="card bg-dark border-0 h-100 p-4">
+            <h5 class="fw-bold">Technical Expertise</h5>
+            <p class="text-muted mb-0">Backend, Frontend, DevOps, AI Automation, system architecture and performance optimization.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card bg-dark border-0 h-100 p-4">
+            <h5 class="fw-bold">Career Journey</h5>
+            <p class="text-muted mb-0">Designing enterprise Rails applications, leading system upgrades, and delivering production operations at scale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm bg-body-tertiary p-4">
+        <h3 class="fw-bold">Career Journey</h3>
+        <ul class="timeline list-unstyled mt-4">
+          <% @timeline.each do |experience| %>
+            <li class="timeline-item mb-4">
+              <span class="d-block text-muted"><%= experience.start_date.strftime('%b %Y') %> - <%= experience.end_date.present? ? experience.end_date.strftime('%b %Y') : 'Present' %></span>
+              <h5 class="mb-1"><%= experience.position %> at <%= experience.company.name %></h5>
+              <p class="text-secondary mb-1"><%= experience.location %></p>
+              <p class="mb-0 text-muted"><%= truncate(experience.responsibilities, length: 120) %></p>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section class="mt-5">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card bg-body-secondary border-0 p-4 h-100">
+          <h3 class="fw-bold">Education</h3>
+          <p class="text-muted"><%= @education || "Bachelor's degree in Computer Science with an emphasis on distributed systems and web development." %></p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card bg-body-secondary border-0 p-4 h-100">
+          <h3 class="fw-bold">Interests</h3>
+          <p class="text-muted"><%= @interests || "AI, automation, developer tools, product design, travel, and mentoring engineers." %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

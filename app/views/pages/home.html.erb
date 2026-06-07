@@ -1,0 +1,95 @@
+<section class="bg-body-secondary py-5">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-6">
+        <span class="badge bg-primary rounded-pill mb-3">Senior Ruby on Rails Developer</span>
+        <h1 class="display-5 fw-bold">Ameer Sohail M Shirahatti</h1>
+        <p class="lead text-secondary">Senior Ruby on Rails Developer | Full Stack Engineer | AI Enthusiast</p>
+        <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
+          <a href="https://docs.google.com/document/d/1big098vP5ySgi1RA_T1kURaDnmI80tQM8p7hnyKO1ug/export?format=pdf" class="btn btn-primary btn-lg" target="_blank" rel="noopener">Download Resume</a>
+          <a href="<%= contact_path %>" class="btn btn-outline-secondary btn-lg">Contact Me</a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div class="hero-card p-4 rounded-4 shadow-lg bg-gradient">
+          <img src="<%= profile_image_path %>" alt="Ameer Sohail" class="img-fluid rounded-circle border border-3 border-white shadow" style="width: 260px; height: 260px; object-fit: cover; background: #0b1220;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="text-center mb-5">
+    <h2 class="fw-bold">Trusted across high-growth engineering teams</h2>
+    <p class="text-muted">Delivering modern Rails, AI integrations, and enterprise admin experiences.</p>
+  </div>
+
+  <div class="row g-4 text-center">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm py-4">
+        <div class="card-body">
+          <h3 class="display-6 fw-bold"><%= @stats[:projects] %>+</h3>
+          <p class="text-muted mb-0">Projects Delivered</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm py-4">
+        <div class="card-body">
+          <h3 class="display-6 fw-bold"><%= @stats[:experience] %>+</h3>
+          <p class="text-muted mb-0">Roles & Experience</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm py-4">
+        <div class="card-body">
+          <h3 class="display-6 fw-bold"><%= @stats[:certifications] %>+</h3>
+          <p class="text-muted mb-0">Certifications</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm py-4">
+        <div class="card-body">
+          <h3 class="display-6 fw-bold"><%= @stats[:blogs] %>+</h3>
+          <p class="text-muted mb-0">Articles Published</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-dark text-white py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="fw-bold">Featured Projects</h2>
+        <p class="text-muted">High-impact work shaped for Rails, AI, and modern product delivery.</p>
+      </div>
+      <a class="btn btn-outline-light" href="<%= projects_path %>">View All Projects</a>
+    </div>
+
+    <div class="row g-4">
+      <% @featured_projects.each do |project| %>
+        <div class="col-lg-6">
+          <div class="card bg-secondary border-0 shadow-lg h-100">
+            <div class="card-body">
+              <h3 class="h5 fw-bold"><%= project.title %></h3>
+              <p class="text-muted"><%= project.subtitle %></p>
+              <p><%= truncate(strip_tags(project.description.to_s), length: 140) %></p>
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <% project.tech_stack.to_s.split(",").each do |tech| %>
+                  <span class="badge rounded-pill bg-dark bg-opacity-75"><%= tech.strip %></span>
+                <% end %>
+              </div>
+              <a href="<%= project.live_demo_url %>" class="btn btn-sm btn-light">Live Demo</a>
+              <a href="<%= project.github_url %>" class="btn btn-sm btn-light">GitHub</a>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

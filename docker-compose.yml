@@ -1,0 +1,55 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ameer_portfolio_development
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - app
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks:
+      - app
+
+  web:
+    build:
+      context: .
+      target: build
+    command: bash -c "until pg_isready -h db -p 5432; do echo 'waiting for db'; sleep 1; done; rm -f tmp/pids/server.pid && yarn build:css && bundle exec rails db:create db:migrate db:seed && bundle exec rails server -b 0.0.0.0 -p 3000"
+    volumes:
+      - .:/rails
+      - bundle_data:/usr/local/bundle
+    ports:
+      - "3000:3000"
+    environment:
+      RAILS_ENV: development
+      DATABASE_USER: postgres
+      DATABASE_PASSWORD: password
+      DATABASE_NAME: ameer_portfolio_development
+      DATABASE_NAME_TEST: ameer_portfolio_test
+      DATABASE_NAME_PRODUCTION: ameer_portfolio_production
+      DATABASE_PORT: 5432
+      SMTP_ADDRESS: mailhog
+      SMTP_PORT: 1025
+      SMTP_DOMAIN: localhost
+      DEFAULT_HOST: localhost
+      ADMIN_CONTACT_EMAIL: ameersohailms@gmail.com
+    depends_on:
+      - db
+      - redis
+    networks:
+      - app
+
+volumes:
+  db_data:
+  bundle_data:
+
+networks:
+  app:
+    driver: bridge

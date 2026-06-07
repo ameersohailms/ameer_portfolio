@@ -1,0 +1,48 @@
+<header class="navbar navbar-expand-md navbar-dark bg-dark border-bottom border-secondary shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="<%= root_path %>">Ameer Sohail</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="site-nav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="<%= about_path %>">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="<%= experience_path %>">Experience</a></li>
+        <li class="nav-item"><a class="nav-link" href="<%= skills_path %>">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="<%= projects_path %>">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="<%= achievements_path %>">Achievements</a></li>
+        <li class="nav-item"><a class="nav-link" href="<%= contact_path %>">Contact</a></li>
+        <% if admin_user_signed_in? %>
+          <li class="nav-item"><%= link_to "Profile", edit_admin_user_registration_path, class: "nav-link" %></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Account
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountDropdown">
+              <li><%= link_to "Edit profile", edit_admin_user_registration_path, class: "dropdown-item" %></li>
+              <li><%= link_to "Change password", edit_admin_user_password_path, class: "dropdown-item" %></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><%= link_to "Rails Admin", rails_admin_path, class: "dropdown-item" %></li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <%= button_to "Delete account", admin_user_registration_path, method: :delete, data: { confirm: "Are you sure you want to delete your account? This cannot be undone." }, form_class: "m-0", class: "dropdown-item text-danger" %>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <%= button_to "Sign out", destroy_admin_user_session_path, method: :delete, form_class: "m-0", class: "nav-link btn btn-link text-decoration-none text-light m-0 p-0" %>
+          </li>
+        <% else %>
+          <li class="nav-item"><%= link_to "Sign in", new_admin_user_session_path, class: "nav-link" %></li>
+          <% if Rails.application.routes.url_helpers.respond_to?(:new_admin_user_registration_path) %>
+            <li class="nav-item"><%= link_to "Sign up", new_admin_user_registration_path, class: "nav-link" %></li>
+          <% end %>
+        <% end %>
+      </ul>
+      <button class="btn btn-outline-light btn-sm ms-3" data-controller="theme" data-action="click->theme#toggle" aria-label="Toggle dark mode">
+        <i class="bi bi-moon-stars"></i>
+      </button>
+    </div>
+  </div>
+</header>
