@@ -1,0 +1,15 @@
+# Pin npm packages by running ./bin/importmap
+
+pin "application"
+pin "@hotwired/turbo-rails", to: "turbo.min.js"
+pin "@hotwired/stimulus", to: "stimulus.min.js"
+pin "@hotwired/stimulus-loading", to: "stimulus-loading.js"
+pin_all_from "app/javascript/controllers", under: "controllers"
+pin "bootstrap", to: "https://ga.jspm.io/npm:bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+pin "jquery", to: "https://ga.jspm.io/npm:jquery@3.7.1/dist/jquery.js"
+pin "jquery-ui", to: "https://ga.jspm.io/npm:jquery-ui@1.13.3/ui/widgets/autocomplete.js"
+pin "@rails/ujs", to: "https://ga.jspm.io/npm:@rails/ujs@6.1.4-1/lib/assets/compiled/rails-ujs.js"
+pin "flatpickr", to: "https://ga.jspm.io/npm:flatpickr@4.6.13/dist/flatpickr.js"
+pin "rails_admin", to: "https://ga.jspm.io/npm:rails_admin@3.3.0/src/rails_admin/base.js"
+pin "trix"
+pin "@rails/actiontext", to: "actiontext.esm.js"

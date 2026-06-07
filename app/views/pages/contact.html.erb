@@ -1,0 +1,42 @@
+<div class="container py-5">
+  <div class="row g-5">
+    <div class="col-lg-7">
+      <h1 class="fw-bold">Contact</h1>
+      <p class="text-muted">Send a message to discuss opportunities, collaborations, or product development.</p>
+
+      <%= form_with model: @contact_message, url: contact_path, local: true, class: "row g-3" do |form| %>
+        <div class="col-md-6">
+          <%= form.label :name, class: "form-label" %>
+          <%= form.text_field :name, class: "form-control" %>
+        </div>
+        <div class="col-md-6">
+          <%= form.label :email, class: "form-label" %>
+          <%= form.email_field :email, class: "form-control" %>
+        </div>
+        <div class="col-12">
+          <%= form.label :subject, class: "form-label" %>
+          <%= form.text_field :subject, class: "form-control" %>
+        </div>
+        <div class="col-12">
+          <%= form.label :message, class: "form-label" %>
+          <%= form.text_area :message, rows: 6, class: "form-control" %>
+        </div>
+        <div class="col-12">
+          <%= form.submit "Send Message", class: "btn btn-primary btn-lg" %>
+        </div>
+      <% end %>
+    </div>
+    <div class="col-lg-5">
+      <div class="card bg-body-secondary border-0 shadow-sm p-4 h-100">
+        <h4 class="fw-bold">Let's connect</h4>
+        <p class="text-muted">Reach out via email, LinkedIn, GitHub, or WhatsApp for Rails consulting, product delivery, or AI automation projects.</p>
+        <ul class="list-unstyled text-muted mb-0">
+          <li><strong>Email:</strong> <a href="mailto:ameersohailms@gmail.com">ameersohailms@gmail.com</a></li>
+          <li><strong>LinkedIn:</strong> <a href="<%= @social_links[:linkedin] || 'https://www.linkedin.com/in/ameersohail-s-a9b2a0403/' %>" target="_blank">Profile</a></li>
+          <li><strong>GitHub:</strong> <a href="<%= @social_links[:github] || 'https://github.com/ameersohailms' %>" target="_blank">Repositories</a></li>
+          <li><strong>WhatsApp:</strong> <a href="<%= @social_links[:whatsapp] || 'https://wa.me/8970329981' %>" target="_blank">Chat</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

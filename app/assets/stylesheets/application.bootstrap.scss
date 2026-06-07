@@ -1,0 +1,104 @@
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons';
+
+:root {
+  color-scheme: dark light;
+  --bs-body-bg: #04070f;
+  --bs-body-color: #e9edef;
+  --bs-body-color-rgb: 233, 237, 239;
+  --bs-white: #ffffff;
+  --bs-black: #080d19;
+  --bs-primary: #0067ff;
+  --bs-secondary: #9ca3af;
+  --bs-success: #2dd4bf;
+  --bs-info: #38bdf8;
+  --bs-dark: #111827;
+}
+
+.text-muted,
+.text-body-secondary {
+  color: #6c757d !important;
+}
+
+.display-5.fw-bold {
+  color: #6c757d !important;
+}
+
+h3.fw-bold,
+.fw-bold.h3 {
+  color: #6c757d !important;
+}
+
+body {
+  background: #070b17;
+  color: #ffffff;
+}
+
+.dark-mode body {
+  background: #060812;
+}
+
+body, .navbar, .card, footer, .hero-card, .bg-body-secondary, .bg-secondary, .bg-dark {
+  color: #ffffff;
+}
+
+.hero-card {
+  background: linear-gradient(140deg, rgba(16, 24, 40, 0.98), rgba(13, 38, 72, 0.95));
+}
+
+.timeline {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0d6efd;
+}
+
+.card, .navbar, footer, .bg-body-secondary, .bg-secondary, .bg-dark {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.card {
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.card.bg-body-secondary {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.bg-secondary {
+  --bs-bg-opacity: 1;
+  background-color: #ccc !important;
+}
+
+.bg-dark {
+  --bs-bg-opacity: 1;
+  background-color: #6c757d57 !important;
+}

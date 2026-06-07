@@ -1,0 +1,28 @@
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h1 class="fw-bold">Skills</h1>
+    <p class="text-muted">Categorized technical skills with proficiency bars for rapid review.</p>
+  </div>
+
+  <% grouped_skills = @skills.group_by(&:category) %>
+  <div class="row g-4">
+    <% grouped_skills.each do |category, skills| %>
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-4 h-100">
+          <h3 class="fw-bold mb-4"><%= category %></h3>
+          <% skills.each do |skill| %>
+            <div class="mb-4">
+              <div class="d-flex justify-content-between mb-1">
+                <span><%= skill.name %></span>
+                <span class="text-muted"><%= skill.proficiency %>%</span>
+              </div>
+              <div class="progress" style="height: 10px;">
+                <div class="progress-bar bg-primary" role="progressbar" style="width: <%= skill.proficiency %>%;" aria-valuenow="<%= skill.proficiency %>" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

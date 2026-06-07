@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= content_for?(:title) ? yield(:title) : "Ameer Sohail Contact" %></title>
+    <style>
+      body { font-family: Arial, sans-serif; background-color: #f4f5f7; margin: 0; padding: 24px; }
+      .email-container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 12px; padding: 24px; }
+      h1 { color: #111827; }
+      p { color: #334155; }
+      a { color: #2563eb; }
+    </style>
+  </head>
+
+  <body>
+    <div class="email-container">
+      <%= yield %>
+    </div>
+  </body>
+</html>
