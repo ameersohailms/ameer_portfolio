@@ -45,7 +45,7 @@ gem "devise"
 gem "rails_admin"
 gem "rspec-rails", "~> 6.0"
 gem "friendly_id"
-gem "view_component", "~> 3.1"
+gem "view_component", "~> 4.12"
 gem "kaminari"
 
 group :development, :test do
